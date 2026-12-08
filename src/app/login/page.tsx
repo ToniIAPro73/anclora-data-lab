@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ShieldCheck } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { DATALAB_BRAND } from '@/lib/datalab-brand'
 import { DataLabLoginForm } from '@/components/datalab/DataLabLoginForm'
@@ -28,6 +29,48 @@ export default async function LoginPage({ searchParams }: PageProps) {
   const defaultTheme = getDefaultTheme()
   const emailParam = params.email
   const prefillEmail = Array.isArray(emailParam) ? emailParam[0] || '' : emailParam || ''
+
+  if (isAncloraIdentityEnabled() || identityUnavailable || identityMembershipRequired || identityExchangeFailed || identityRetryRequired) {
+    const retryRequired = identityUnavailable || identityExchangeFailed || identityRetryRequired
+    const hasIdentityError = identityUnavailable || identityMembershipRequired || identityExchangeFailed || identityRetryRequired
+    const errorTitle = identityUnavailable
+      ? defaultLocale === 'en' ? 'Access is temporarily unavailable.' : defaultLocale === 'de' ? 'Der Zugang ist vorübergehend nicht verfügbar.' : 'El acceso no está disponible ahora.'
+      : identityMembershipRequired
+        ? defaultLocale === 'en' ? 'Access is not active yet.' : defaultLocale === 'de' ? 'Der Zugang ist noch nicht freigeschaltet.' : 'Tu acceso aún no está aprobado.'
+        : identityExchangeFailed
+          ? defaultLocale === 'en' ? 'Sign-in could not be completed.' : defaultLocale === 'de' ? 'Die Anmeldung konnte nicht abgeschlossen werden.' : 'No se pudo completar el acceso.'
+          : defaultLocale === 'en' ? 'Sign in again to continue.' : defaultLocale === 'de' ? 'Melde dich erneut an, um fortzufahren.' : 'Inicia sesión de nuevo para continuar.'
+    const errorCopy = identityMembershipRequired
+      ? defaultLocale === 'en' ? 'Your account is signed in, but Data Lab still requires approval and an active membership.' : defaultLocale === 'de' ? 'Dein Konto ist angemeldet, aber Data Lab erfordert weiterhin eine Freigabe und aktive Mitgliedschaft.' : 'Has iniciado sesión, pero Data Lab requiere aprobación y una membresía activa.'
+      : retryRequired
+        ? defaultLocale === 'en' ? 'Try the secure sign-in again in a moment.' : defaultLocale === 'de' ? 'Versuche die sichere Anmeldung gleich erneut.' : 'Vuelve a intentarlo en unos segundos.'
+        : defaultLocale === 'en' ? 'Sign in with Anclora Identity. Data Lab access requires approval and an active membership.' : defaultLocale === 'de' ? 'Melde dich mit Anclora Identity an. Für Data Lab sind eine Freigabe und eine aktive Mitgliedschaft erforderlich.' : 'Inicia sesión con Anclora Identity. El acceso a Data Lab requiere aprobación y membresía activas.'
+    const actionHref = identityMembershipRequired ? '/#request-access' : '/api/auth/anclora-identity/login'
+    const actionLabel = identityMembershipRequired
+      ? defaultLocale === 'en' ? 'Request Data Lab access' : defaultLocale === 'de' ? 'Data-Lab-Zugang anfragen' : 'Solicitar acceso a Data Lab'
+      : defaultLocale === 'en' ? (retryRequired ? 'Retry sign-in' : 'Continue with Anclora Identity') : defaultLocale === 'de' ? (retryRequired ? 'Erneut anmelden' : 'Mit Anclora Identity fortfahren') : (retryRequired ? 'Volver a intentarlo' : 'Continuar con Anclora Identity')
+
+    return (
+      <main className="datalab-login-page datalab-identity-entry">
+        <div className="datalab-noise" />
+        <div className="datalab-identity-controls">
+          <DataLabUiToggles defaultLocale={defaultLocale} defaultTheme={defaultTheme} compact />
+        </div>
+        <article className="datalab-login-card datalab-identity-card">
+          <Image src={DATALAB_BRAND.logoPath} alt="" width={50} height={50} priority className="datalab-identity-logo" />
+          <div className="datalab-identity-divider" aria-hidden="true" />
+          <h1 className="datalab-identity-name">{DATALAB_BRAND.name}</h1>
+          {hasIdentityError ? <h2 className="datalab-identity-message-title">{errorTitle}</h2> : null}
+          <p className="datalab-identity-copy" role={hasIdentityError ? (identityMembershipRequired ? 'status' : 'alert') : undefined}>{errorCopy}</p>
+          <Link className="datalab-button datalab-button-link datalab-identity-action" href={actionHref}>
+            <ShieldCheck size={18} aria-hidden="true" />
+            {actionLabel}
+          </Link>
+          <p className="datalab-identity-attribution">{defaultLocale === 'en' ? 'Secure authentication by Anclora Identity' : defaultLocale === 'de' ? 'Sichere Authentifizierung über Anclora Identity' : 'Autenticación segura por Anclora Identity'}</p>
+        </article>
+      </main>
+    )
+  }
 
   return (
     <main className="datalab-login-page">

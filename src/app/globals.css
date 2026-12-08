@@ -81,6 +81,46 @@ a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
 
 .datalab-page, .datalab-login-page { min-height: 100vh; position: relative; overflow: hidden; }
+.datalab-identity-entry { display: grid; place-items: center; padding: 48px 16px; }
+.datalab-identity-controls { position: fixed; top: 16px; right: 16px; z-index: 20; }
+.datalab-identity-card {
+  display: flex;
+  width: min(460px, 100%);
+  min-height: min(560px, calc(100svh - 32px));
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  padding: 32px;
+  text-align: center;
+}
+.datalab-identity-logo { align-self: center; width: 50px; height: 50px; object-fit: contain; }
+.datalab-identity-divider { width: 50px; height: 1px; align-self: center; margin: 8px 0 7px; background: linear-gradient(90deg, transparent, var(--dl-aqua-soft), transparent); }
+.datalab-login-card .datalab-identity-name { color: var(--dl-text); font-size: 0.875rem; font-weight: 700; line-height: 1.25; }
+.datalab-login-card .datalab-identity-message-title { margin-top: 20px; color: var(--dl-text); font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.datalab-identity-copy { margin-top: 16px; color: var(--dl-muted); font-size: 0.875rem; line-height: 1.6; }
+.datalab-button.datalab-identity-action {
+  display: flex;
+  min-height: 48px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+  border: 0;
+  border-radius: 16px;
+  background: #fbbf24;
+  padding: 12px 20px;
+  color: #0f172a;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+.datalab-button.datalab-identity-action:hover { background: #fcd34d; }
+.datalab-identity-attribution { margin-top: 18px; color: var(--dl-muted); font-size: 0.75rem; }
+.datalab-identity-action:focus-visible { outline: 2px solid var(--dl-aqua-soft); outline-offset: 3px; }
 .datalab-noise {
   position: fixed; inset: 0; pointer-events: none; opacity: 0.45;
   background-image:
