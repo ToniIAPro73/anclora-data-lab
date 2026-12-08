@@ -82,7 +82,7 @@ function resolveTheme(theme: DataLabTheme) {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
-export function DataLabUiToggles({ defaultLocale, defaultTheme, locale: controlledLocale, onLocaleChange }: Props) {
+export function DataLabUiToggles({ defaultLocale, defaultTheme, locale: controlledLocale, onLocaleChange, compact = false }: Props & { compact?: boolean }) {
   const panelRef = useRef<HTMLDivElement | null>(null)
   const [preferencesOpen, setPreferencesOpen] = useState(false)
   const [internalLocale, setInternalLocale] = useState<DataLabLocale>(() => {
@@ -142,6 +142,41 @@ export function DataLabUiToggles({ defaultLocale, defaultTheme, locale: controll
   function selectLocale(nextLocale: DataLabLocale) {
     if (controlledLocale === undefined) setInternalLocale(nextLocale)
     onLocaleChange?.(nextLocale)
+    if (compact) {
+      window.localStorage.setItem(STORAGE_LOCALE_KEY, nextLocale)
+      document.cookie = `${DATALAB_LOCALE_COOKIE}=${nextLocale}; path=/; max-age=31536000; samesite=lax`
+      window.location.reload()
+    }
+  }
+
+  if (compact) {
+    const themeIndex = DATALAB_THEMES.indexOf(theme)
+    const nextTheme = DATALAB_THEMES[(themeIndex + 1) % DATALAB_THEMES.length] ?? DATALAB_THEMES[0]!
+    const localeIndex = DATALAB_LOCALES.indexOf(locale)
+    const nextLocale = DATALAB_LOCALES[(localeIndex + 1) % DATALAB_LOCALES.length] ?? DATALAB_LOCALES[0]!
+    const ThemeIcon = themeIcons[theme]
+    return (
+      <div className="datalab-ui-toggles" role="group" aria-label={copy.controls}>
+        <button
+          type="button"
+          className="datalab-login-cycle-toggle"
+          onClick={() => setTheme(nextTheme)}
+          aria-label={`${copy.theme}: ${copy.themeLabels[theme]} → ${copy.themeLabels[nextTheme]}`}
+          title={`${copy.theme}: ${copy.themeLabels[theme]} → ${copy.themeLabels[nextTheme]}`}
+        >
+          <ThemeIcon size={16} strokeWidth={1.8} />
+        </button>
+        <button
+          type="button"
+          className="datalab-login-cycle-toggle"
+          onClick={() => selectLocale(nextLocale)}
+          aria-label={`${copy.language}: ${localeLabels[locale]} → ${localeLabels[nextLocale]}`}
+          title={`${copy.language}: ${localeLabels[locale]} → ${localeLabels[nextLocale]}`}
+        >
+          <Globe size={16} strokeWidth={1.8} />
+        </button>
+      </div>
+    )
   }
 
   return (

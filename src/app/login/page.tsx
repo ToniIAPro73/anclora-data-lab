@@ -22,7 +22,6 @@ export default async function LoginPage({ searchParams }: PageProps) {
   const identityMembershipRequired = params.identity_error === 'membership_required'
   const identityExchangeFailed = params.identity_error === 'exchange'
   const identityRetryRequired = params.identity_error === 'retry'
-  if (isAncloraIdentityEnabled() && !identityUnavailable && !identityMembershipRequired && !identityExchangeFailed && !identityRetryRequired) redirect(getDataLabLoginPath(true))
 
   const cookieStore = await cookies()
   const defaultLocale = resolveDataLabLocale(cookieStore.get(DATALAB_LOCALE_COOKIE)?.value)
@@ -58,7 +57,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
 
         <article className="datalab-login-card">
           <div className="datalab-login-toggle-row">
-            <DataLabUiToggles defaultLocale={defaultLocale} defaultTheme={defaultTheme} />
+          <DataLabUiToggles defaultLocale={defaultLocale} defaultTheme={defaultTheme} compact />
           </div>
           {identityUnavailable ? (
             <>
@@ -95,6 +94,21 @@ export default async function LoginPage({ searchParams }: PageProps) {
                 No hemos podido confirmar tu sesión segura. Inicia sesión de nuevo para continuar.
               </p>
               <a className="datalab-button datalab-button-link" href="/api/auth/anclora-identity/login">Iniciar sesión de nuevo</a>
+            </>
+          ) : isAncloraIdentityEnabled() ? (
+            <>
+              <p className="datalab-eyebrow">Anclora Identity</p>
+              <h1>{defaultLocale === 'en' ? 'Access Data Lab.' : defaultLocale === 'de' ? 'Data Lab öffnen.' : 'Accede a Data Lab.'}</h1>
+              <p className="datalab-copy">
+                {defaultLocale === 'en'
+                  ? 'Sign in with Anclora Identity. Data Lab access requires approval and an active membership.'
+                  : defaultLocale === 'de'
+                    ? 'Melde dich mit Anclora Identity an. Für Data Lab sind eine Freigabe und eine aktive Mitgliedschaft erforderlich.'
+                    : 'Inicia sesión con Anclora Identity. El acceso a Data Lab requiere aprobación y membresía activas.'}
+              </p>
+              <a className="datalab-button datalab-button-link" href={getDataLabLoginPath(true)}>
+                {defaultLocale === 'en' ? 'Continue with Anclora Identity' : defaultLocale === 'de' ? 'Mit Anclora Identity fortfahren' : 'Continuar con Anclora Identity'}
+              </a>
             </>
           ) : (
             <>

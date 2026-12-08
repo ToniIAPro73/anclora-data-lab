@@ -160,6 +160,26 @@ button, input, textarea, select { font: inherit; }
   gap: 12px;
   flex-wrap: nowrap;
 }
+.datalab-login-cycle-toggle {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--dl-border);
+  border-radius: 999px;
+  background: var(--dl-toggle-bg);
+  color: var(--dl-text);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+.datalab-login-cycle-toggle:hover,
+.datalab-login-cycle-toggle:focus-visible {
+  border-color: var(--dl-border-strong);
+  color: var(--dl-brand-emerald);
+}
 .datalab-toggle {
   display: inline-flex;
   align-items: center;

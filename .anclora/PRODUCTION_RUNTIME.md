@@ -111,6 +111,7 @@ Local development utilizes production storage buckets/services according to the 
 ## 6. Authentication Contract
 
 AUTH_PROVIDER=Session / JWT
+AUTH_LOGIN_SURFACE=single branded "Continue with Anclora Identity" entry; membership-required access continues to the Data Lab/Nexus request flow
 AUTH_SCOPE=production
 
 ## 7. External Services & Integrations
