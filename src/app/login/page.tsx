@@ -52,7 +52,7 @@ export default async function LoginPage({ searchParams }: PageProps) {
 
     return (
       <main className="datalab-login-page datalab-identity-entry">
-        <div className="datalab-noise" />
+        <div className="datalab-identity-glow" aria-hidden="true"><span /><span /><span /></div>
         <div className="datalab-identity-controls">
           <DataLabUiToggles defaultLocale={defaultLocale} defaultTheme={defaultTheme} compact />
         </div>
@@ -61,12 +61,14 @@ export default async function LoginPage({ searchParams }: PageProps) {
           <div className="datalab-identity-divider" aria-hidden="true" />
           <h1 className="datalab-identity-name">{DATALAB_BRAND.name}</h1>
           {hasIdentityError ? <h2 className="datalab-identity-message-title">{errorTitle}</h2> : null}
-          <p className="datalab-identity-copy" role={hasIdentityError ? (identityMembershipRequired ? 'status' : 'alert') : undefined}>{errorCopy}</p>
-          <Link className="datalab-button datalab-button-link datalab-identity-action" href={actionHref}>
-            <ShieldCheck size={18} aria-hidden="true" />
-            {actionLabel}
-          </Link>
-          <p className="datalab-identity-attribution">{defaultLocale === 'en' ? 'Secure authentication by Anclora Identity' : defaultLocale === 'de' ? 'Sichere Authentifizierung über Anclora Identity' : 'Autenticación segura por Anclora Identity'}</p>
+          {hasIdentityError ? <p className="datalab-identity-copy" role={identityMembershipRequired ? 'status' : 'alert'}>{errorCopy}</p> : null}
+          <div className="datalab-identity-content">
+            <Link className="datalab-button datalab-button-link datalab-identity-action" href={actionHref}>
+              <ShieldCheck size={20} aria-hidden="true" />
+              {actionLabel}
+            </Link>
+            <p className="datalab-identity-attribution">Anclora Identity</p>
+          </div>
         </article>
       </main>
     )
