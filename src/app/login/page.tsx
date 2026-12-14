@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ShieldCheck } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { DATALAB_BRAND } from '@/lib/datalab-brand'
+import { StatusFlag } from '@/components/datalab/StatusFlag'
 import { DataLabLoginForm } from '@/components/datalab/DataLabLoginForm'
 import { DataLabUiToggles } from '@/components/datalab/DataLabUiToggles'
 import { getDataLabSession } from '@/lib/datalab-auth'
@@ -60,13 +61,14 @@ export default async function LoginPage({ searchParams }: PageProps) {
           <Image src={DATALAB_BRAND.logoPath} alt="" width={50} height={50} priority className="datalab-identity-logo" />
           <div className="datalab-identity-divider" aria-hidden="true" />
           <h1 className="datalab-identity-name">{DATALAB_BRAND.name}</h1>
-          {hasIdentityError ? <h2 className="datalab-identity-message-title">{errorTitle}</h2> : null}
-          {hasIdentityError ? <p className="datalab-identity-copy" role={identityMembershipRequired ? 'status' : 'alert'}>{errorCopy}</p> : null}
           <div className="datalab-identity-content">
-            <Link className="datalab-button datalab-button-link datalab-identity-action" href={actionHref}>
-              <ShieldCheck size={20} aria-hidden="true" />
-              {actionLabel}
-            </Link>
+            <div className="ac-status-flag-anchor">
+              <Link className="datalab-button datalab-button-link datalab-identity-action" href={actionHref}>
+                <ShieldCheck size={20} aria-hidden="true" />
+                {actionLabel}
+              </Link>
+              {hasIdentityError ? <StatusFlag testId="identity-flag" tone={identityMembershipRequired ? 'info' : 'warning'} title={defaultLocale === 'en' ? 'Anclora Identity notice' : defaultLocale === 'de' ? 'Hinweis von Anclora Identity' : 'Aviso de Anclora Identity'} message={`${errorTitle} ${errorCopy}`} /> : null}
+            </div>
             <p className="datalab-identity-attribution">Anclora Identity</p>
           </div>
         </article>
