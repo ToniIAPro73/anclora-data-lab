@@ -930,3 +930,8 @@ html[data-theme='light'] .datalab-identity-card { --status-flag-tone: #b45309; -
 .datalab-identity-card .ac-status-flag[data-tone='info'] .ac-status-flag__trigger { color: #075985; border-color: #075985; }
 .datalab-identity-card:has(.ac-status-flag), .datalab-identity-card:has(.ac-status-flag):hover { transform: none !important; }
 @media (hover: none) { .datalab-identity-card:hover { transform: none !important; } }
+
+/* Access help under the Identity action (replaces the bare attribution line; same slot, same size budget). */
+.datalab-access-help { margin-top: 16px; display: flex; flex-direction: column; gap: 4px; text-align: center; font-size: 0.75rem; line-height: 1.35; color: var(--dl-muted-2); }
+.datalab-access-help p { margin: 0; }
+.datalab-access-help a { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; color: inherit; }

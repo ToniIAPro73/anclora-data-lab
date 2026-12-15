@@ -69,7 +69,15 @@ export default async function LoginPage({ searchParams }: PageProps) {
               </Link>
               {hasIdentityError ? <StatusFlag testId="identity-flag" tone={identityMembershipRequired ? 'info' : 'warning'} title={defaultLocale === 'en' ? 'Anclora Identity notice' : defaultLocale === 'de' ? 'Hinweis von Anclora Identity' : 'Aviso de Anclora Identity'} message={`${errorTitle} ${errorCopy}`} /> : null}
             </div>
-            <p className="datalab-identity-attribution">Anclora Identity</p>
+            <nav className="datalab-access-help" aria-label={defaultLocale === 'en' ? 'Access help' : defaultLocale === 'de' ? 'Zugangshilfe' : 'Ayuda de acceso'}>
+              <p>
+                {defaultLocale === 'en' ? 'Access requires approval. ' : defaultLocale === 'de' ? 'Der Zugang erfordert eine Freigabe. ' : 'El acceso requiere aprobación. '}
+                <Link href="/#request-access">{defaultLocale === 'en' ? 'Request access' : defaultLocale === 'de' ? 'Zugang anfragen' : 'Solicitar acceso'}</Link>
+              </p>
+              <p>
+                <a href={`https://anclora-identity.anclora.com/password/recover?client_id=data-lab&ui_locales=${defaultLocale}`}>{defaultLocale === 'en' ? 'Forgot your password?' : defaultLocale === 'de' ? 'Passwort vergessen?' : '¿Olvidaste tu contraseña?'}</a>
+              </p>
+            </nav>
           </div>
         </article>
       </main>
