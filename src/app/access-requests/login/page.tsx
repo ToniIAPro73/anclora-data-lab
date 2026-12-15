@@ -8,15 +8,10 @@ export default async function DataLabAdmissionsLoginRoute() {
   const session = await getDataLabAdminSession()
   if (session) redirect('/access-requests')
 
-  const shouldAutofill = process.env.UTILIZAR_USER_TEXT === 'true'
   const cookieStore = await cookies()
   const defaultLocale = resolveDataLabLocale(cookieStore.get(DATALAB_LOCALE_COOKIE)?.value)
 
   return (
-    <DataLabAdmissionsLoginPage
-      defaultLocale={defaultLocale}
-      defaultUsername={shouldAutofill ? process.env.USER_TEXT ?? '' : ''}
-      defaultPassword={shouldAutofill ? process.env.PASS_TEXT ?? '' : ''}
-    />
+    <DataLabAdmissionsLoginPage defaultLocale={defaultLocale} />
   )
 }

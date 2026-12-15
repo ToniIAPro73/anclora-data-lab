@@ -10,16 +10,14 @@ import { buildAncloraGroupHref, getDefaultLocale, getDefaultTheme, type DataLabL
 
 type Props = {
   defaultLocale?: DataLabLocale
-  defaultUsername?: string
-  defaultPassword?: string
 }
 
-export function DataLabAdmissionsLoginPage({ defaultLocale: initialLocale, defaultUsername = '', defaultPassword = '' }: Props) {
+export function DataLabAdmissionsLoginPage({ defaultLocale: initialLocale }: Props) {
   const defaultLocale = initialLocale ?? getDefaultLocale()
   const defaultTheme = getDefaultTheme()
   const [locale, setLocale] = useState<DataLabLocale>(defaultLocale)
-  const [username, setUsername] = useState(defaultUsername)
-  const [password, setPassword] = useState(defaultPassword)
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const copy = datalabAdminCopy[locale]
