@@ -158,8 +158,8 @@ QA_ACCESS_REQUEST_IDENTITY=tonipmi.test@gmail.com
 QA_ACCESS_REQUEST_SCOPE=server-configured Nexus QA organization; never selected by email or client input
 QA_ACCESS_REQUEST_TARGET=Production isolated Nexus QA organization
 QA_ACCESS_REQUEST_ROLE=data-lab:qa
-QA_ACCESS_REQUEST_CONFIGURATION=DATA_LAB_ACCESS_REQUEST_SCOPE=qa + NEXUS_QA_DATA_LAB_WEBHOOK_SECRET; Nexus requires DATA_LAB_QA_ORG_ID + DATA_LAB_QA_WEBHOOK_SECRET + DATA_LAB_QA_APPLICANT_EMAIL
-QA_ACCESS_REQUEST_STATUS=Production isolated QA organization and reviewer recorded; local Vercel Development scope, Nexus base URL, and dedicated credential are configured; Nexus Render Production deploy f810466 is live and its matching QA variables are active; GuestHub intake is verified; Data Lab intake and UI review remain pending; local OIDC discovery initially timed out at 8 seconds and succeeded after the Identity issuer warmed
+QA_ACCESS_REQUEST_CONFIGURATION=DATA_LAB_ACCESS_REQUEST_SCOPE=qa + DATA_LAB_QA_APPLICANT_EMAIL + NEXUS_QA_DATA_LAB_WEBHOOK_SECRET in Vercel Development and Production; Nexus requires DATA_LAB_QA_ORG_ID + DATA_LAB_QA_WEBHOOK_SECRET + DATA_LAB_QA_APPLICANT_EMAIL
+QA_ACCESS_REQUEST_STATUS=Production isolated QA organization and reviewer recorded; Vercel Development and Production QA scope, allowlist, Nexus base URL, and dedicated credential are configured; production code deployment pending; Nexus Render Production deploy f810466 is live and its matching QA variables are active; GuestHub intake is verified; Data Lab intake and UI review remain pending; local OIDC discovery initially timed out at 8 seconds and succeeded after the Identity issuer warmed
 QA_ACCESS_REQUEST_LOCAL_WRITE=false
 
 For machine services: Authenticate via service tokens or worker keys declared in local secure environment variables.

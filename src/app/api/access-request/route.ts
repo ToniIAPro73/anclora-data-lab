@@ -5,6 +5,7 @@ import {
   buildDataLabAccessIntakePayload,
   forwardDataLabAccessToNexus,
 } from '@/lib/nexus-intake-forward'
+import { isDataLabQaApplicant } from '@/lib/qaAccessRequest'
 
 export async function POST(request: Request) {
   let payload: {
@@ -27,13 +28,14 @@ export async function POST(request: Request) {
   const fullName = payload.fullName?.trim() || ''
   const email = payload.email?.trim().toLowerCase() || ''
   const intendedUse = payload.intendedUse?.trim() || ''
-  const qaRequestScope = process.env.DATA_LAB_ACCESS_REQUEST_SCOPE === 'qa'
-
   if (!fullName || !email || !intendedUse) {
     return NextResponse.json({ error: 'Debes completar nombre, email e intención de uso.' }, { status: 400 })
   }
 
   try {
+    // Keep real applicants on the existing intake path; only the configured
+    // synthetic QA address is routed into Nexus's isolated QA organization.
+    const qaRequestScope = isDataLabQaApplicant(email)
     if (qaRequestScope) {
       const requestId = payload.requestId?.trim() || randomUUID()
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) {
