@@ -5,7 +5,7 @@ import { isDataLabQaApplicant } from '../src/lib/qaAccessRequest'
 const env = {
   DATA_LAB_ACCESS_REQUEST_SCOPE: 'qa',
   DATA_LAB_QA_APPLICANT_EMAIL: 'tonipmi.test@gmail.com',
-} as NodeJS.ProcessEnv
+}
 
 test('only the configured QA applicant uses the isolated Data Lab intake', () => {
   assert.equal(isDataLabQaApplicant(' TONIPMI.TEST@gmail.com ', env), true)
