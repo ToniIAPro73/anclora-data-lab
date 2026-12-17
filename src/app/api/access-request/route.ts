@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { randomUUID } from 'node:crypto'
-import { createDataLabAccessRequest, getDataLabAccessRequestById } from '@/lib/datalab-access-store'
 import {
   buildDataLabAccessIntakePayload,
   forwardDataLabAccessToNexus,
@@ -70,54 +69,37 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, id: nexusResult.nexusRequestId ?? requestId, nexusRequestId: nexusResult.nexusRequestId, requestId })
     }
 
-    let created
-    if (payload.requestId?.trim()) {
-      created = await getDataLabAccessRequestById(payload.requestId.trim())
-      if (!created || created.email.toLowerCase() !== email || created.status !== 'submitted') {
-        return NextResponse.json({ error: 'No se encuentra una solicitud pendiente que puedas reenviar.' }, { status: 404 })
-      }
-    } else {
-      created = await createDataLabAccessRequest({
-        fullName,
-        organization: payload.organization,
-        email,
-        profileLabel: payload.profileLabel,
-        intendedUse,
-        requestedLocale: payload.requestedLocale?.trim() || 'es',
-        submissionSource: payload.submissionSource?.trim() || 'private-estates',
-      })
-    }
-
-    if (!created?.id) {
-      throw new Error('No se ha podido guardar la solicitud de acceso.')
+    const requestId = payload.requestId?.trim() || randomUUID()
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) {
+      return NextResponse.json({ error: 'Identificador de reintento no válido.' }, { status: 400 })
     }
 
     const nexusPayload = buildDataLabAccessIntakePayload({
-      requestId: created.id,
-      fullName: created.full_name,
-      email: created.email,
-      organization: created.organization,
-      intendedUse: created.intended_use,
-      profileLabel: created.profile_label,
-      requestedLocale: created.requested_locale,
+      requestId,
+      fullName,
+      email,
+      organization: payload.organization?.trim() || null,
+      intendedUse,
+      profileLabel: payload.profileLabel?.trim() || null,
+      requestedLocale: payload.requestedLocale?.trim() || 'es',
     })
     const nexusResult = await forwardDataLabAccessToNexus(nexusPayload, {
       nexusBaseUrl: process.env.NEXUS_BASE_URL,
       nexusApiKey: process.env.DATA_LAB_WEBHOOK_SECRET,
-      requestId: created.id,
+      requestId,
     })
 
     if (!nexusResult.ok) {
       return NextResponse.json(
         {
-          error: 'La solicitud quedó guardada en Data Lab, pero no se pudo enviar a Nexus. Reintenta el envío con el mismo formulario; no se creará otra solicitud.',
-          requestId: created.id,
+          error: 'No se pudo enviar la solicitud a Nexus. Reintenta el envío con el mismo formulario; no se creará otra solicitud.',
+          requestId,
         },
         { status: 502 },
       )
     }
 
-    return NextResponse.json({ ok: true, id: created.id, nexusRequestId: nexusResult.nexusRequestId })
+    return NextResponse.json({ ok: true, id: nexusResult.nexusRequestId ?? requestId, nexusRequestId: nexusResult.nexusRequestId, requestId })
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'No se ha podido registrar la solicitud.' },
