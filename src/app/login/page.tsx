@@ -69,6 +69,15 @@ export default async function LoginPage({ searchParams }: PageProps) {
               </Link>
               {hasIdentityError ? <StatusFlag testId="identity-flag" tone={identityMembershipRequired ? 'info' : 'warning'} title={defaultLocale === 'en' ? 'Anclora Identity notice' : defaultLocale === 'de' ? 'Hinweis von Anclora Identity' : 'Aviso de Anclora Identity'} message={`${errorTitle} ${errorCopy}`} /> : null}
             </div>
+            <p className="mt-2 text-center">
+              <Link
+                href="/api/auth/anclora-identity/login?prompt=login"
+                data-testid="anclora-identity-switch-link"
+                className="text-xs underline opacity-80 hover:opacity-100"
+              >
+                {defaultLocale === 'en' ? 'Switch Anclora Identity account' : defaultLocale === 'de' ? 'Anclora-Identity-Konto wechseln' : 'Cambiar cuenta de Anclora Identity'}
+              </Link>
+            </p>
             <nav className="datalab-access-help" aria-label={defaultLocale === 'en' ? 'Access help' : defaultLocale === 'de' ? 'Zugangshilfe' : 'Ayuda de acceso'}>
               <p>
                 {defaultLocale === 'en' ? 'Access requires approval. ' : defaultLocale === 'de' ? 'Der Zugang erfordert eine Freigabe. ' : 'El acceso requiere aprobación. '}
